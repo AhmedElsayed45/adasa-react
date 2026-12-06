@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import Icon from "./Icon";
+import { assetUrl } from "../utils";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -54,7 +55,12 @@ export default function Header() {
             onClick={closeMenu}
           >
             <span className="brand-image">
-              <img src="/images/logo.png" alt="" width="48" height="48" />
+              <img
+                src={assetUrl("images/logo.png")}
+                alt=""
+                width="48"
+                height="48"
+              />
             </span>
             <span>
               <strong>عدسة</strong>

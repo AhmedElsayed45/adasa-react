@@ -1,6 +1,10 @@
 import type { CategoryName } from "./types";
 import type { IconName } from "./components/Icon";
 
+export function assetUrl(path: string): string {
+  return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+}
+
 export function formatDate(date: string): string {
   return new Date(`${date}T12:00:00`).toLocaleDateString("ar-EG", {
     day: "numeric",

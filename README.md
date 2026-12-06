@@ -58,6 +58,8 @@ npm run preview
 
 عند نشر مجلد dist على استضافة ثابتة، فعّل SPA fallback إلى index.html حتى تعمل الروابط المباشرة.
 
+مسارات البيانات والصور تعتمد على `import.meta.env.BASE_URL`. عند النشر تحت `/adasa-react/`، يبني ملف GitHub Actions الحالي المشروع بالأمر `npm run build -- --base=/adasa-react/` ويستخدم HashRouter. تعمل روابط فهرس المقال والمشاركة مع طريقتي التنقل.
+
 تستخدم الأيقونات مسارات SVG وخطوط Font Awesome Free 7.1.0 المحلية. ترخيص الخطوط موجود في `public/fonts/fontawesome/LICENSE.txt`. تدعم الحركة إعداد تقليل الحركة في النظام.
 
 ## المصدر

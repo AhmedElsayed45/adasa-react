@@ -1,6 +1,11 @@
 import type { BlogData } from "../types";
 import { useEffect, useState } from "react";
-import { Link, useOutletContext, useParams } from "react-router-dom";
+import {
+  Link,
+  useLocation,
+  useOutletContext,
+  useParams,
+} from "react-router-dom";
 import Icon from "../components/Icon";
 import PostCard from "../components/PostCard";
 import NotFound from "./NotFound";
@@ -9,6 +14,7 @@ import { formatDate } from "../utils";
 export default function PostDetails() {
   const { posts } = useOutletContext<BlogData>();
   const { slug } = useParams();
+  const { pathname, search } = useLocation();
   const [copyMessage, setCopyMessage] = useState("");
   const post = posts.find((item) => item.slug === slug);
 
@@ -28,7 +34,9 @@ export default function PostDetails() {
     .slice(0, 3);
   const shareUrl =
     typeof window !== "undefined"
-      ? window.location.href.split("#")[0] || ""
+      ? window.location.hash.startsWith("#/")
+        ? `${window.location.href.split("#")[0]}#${pathname}${search}`
+        : window.location.href.split("#")[0] || ""
       : "";
   let headingIndex = -1;
 
@@ -210,10 +218,10 @@ export default function PostDetails() {
               <ol>
                 {headings.map((heading, index) => (
                   <li key={heading}>
-                    <a href={`#section-${index}`}>
+                    <Link to={{ pathname, search, hash: `#section-${index}` }}>
                       <span>{index + 1}</span>
                       {heading}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ol>

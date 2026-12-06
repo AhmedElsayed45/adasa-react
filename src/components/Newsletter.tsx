@@ -1,6 +1,7 @@
 import type { FormEvent } from "react";
 import { useState } from "react";
 import Icon from "./Icon";
+import { assetUrl } from "../utils";
 
 interface NewsletterProps {
   compact?: boolean;
@@ -82,7 +83,7 @@ export default function Newsletter({ compact = false }: NewsletterProps) {
               {[1, 2, 3].map((id) => (
                 <img
                   key={id}
-                  src={`/images/readers/${id}.jpg`}
+                  src={assetUrl(`images/readers/${id}.jpg`)}
                   alt=""
                   width="32"
                   height="32"
